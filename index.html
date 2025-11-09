@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RBZINStore - Soluções Digitais </title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3F9F;
+            --primary-light: #9D7BC6;
+            --secondary: #FF6B8B;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --dark: #2D3748;
+            --darker: #1A202C;
+            --light: #F7FAFC;
+            --lighter: #FFFFFF;
+            --gray: #718096;
+            --gray-light: #E2E8F0;
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-dark: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, #00C9FF 100%);
+            
+            --shadow: 0 10px 30px rgba(139, 95, 191, 0.15);
+            --shadow-lg: 0 20px 50px rgba(139, 95, 191, 0.2);
+            --shadow-xl: 0 25px 60px rgba(139, 95, 191, 0.3);
+            
+            --radius: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--lighter);
+            font-size: 1.3rem;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            background: rgba(139, 95, 191, 0.08);
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-admin {
+            background: var(--gradient-primary);
+            color: var(--lighter);
+            border: none;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-dark);
+            color: var(--lighter);
+            padding: 160px 0 100px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--lighter) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: inherit;
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--darker);
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 170, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--lighter);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--lighter);
+            transform: translateY(-3px);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Services */
+        .services {
+            padding: 100px 0;
+            background: var(--lighter);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--lighter);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: var(--lighter);
+            font-size: 2.2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 1.8rem;
+        }
+
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.8rem;
+        }
+
+        .service-price small {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: var(--light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .about-features li {
+            padding: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+        }
+
+        .about-features i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--darker);
+            color: var(--lighter);
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section .logo {
+            margin-bottom: 1.5rem;
+            color: var(--lighter);
+        }
+
+        .contact-info {
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            z-index: 1000;
+        }
+
+        .whatsapp-float a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            background: #25d366;
+            border-radius: 50%;
+            color: var(--lighter);
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            animation: pulse-green 2s infinite;
+        }
+
+        .whatsapp-float a:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-xl);
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-title { font-size: 2.5rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .about-content { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <span>RBZINStore</span>
+                </a>
+
+                <nav class="nav">
+                    <a href="sites.html" class="nav-link">
+                        <i class="fas fa-code"></i>
+                        Sites
+                    </a>
+                    <a href="bots.html" class="nav-link">
+                        <i class="fas fa-robot"></i>
+                        Bots
+                    </a>
+                    <a href="aplicativos.html" class="nav-link">
+                        <i class="fas fa-mobile-alt"></i>
+                        Apps
+                    </a>
+                    <a href="servidores.html" class="nav-link">
+                        <i class="fas fa-server"></i>
+                        Servidores
+                    </a>
+                    <a href="ebooks.html" class="nav-link">
+                        <i class="fas fa-book-open"></i>
+                        Ebooks
+                    </a>
+                    <a href="sobre.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Sobre Nós
+                    </a>
+                </nav>
+
+                <div class="nav-actions">
+                    <button class="btn-admin" onclick="location.href='login.html'">
+                        <i class="fas fa-crown"></i>
+                        Área Admin
+                    </button>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Tete, Moçambique</span>
+            </div>
+            <h1 class="hero-title">
+                Soluções Digitais
+            </h1>
+            <p class="hero-description">
+                Desenvolvemos sites, apps, bots e muito mais com tecnologia de ponta 
+                para impulsionar negócios em Tete e toda Moçambique.
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="location.href='#services'">
+                    <i class="fas fa-rocket"></i>
+                    Explorar Serviços
+                </button>
+                <button class="btn btn-outline" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                    Falar com Suporte
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Serviços</h2>
+                <p>Soluções digitais com foco em Impulsionar o seu Negocio </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" onclick="location.href='sites.html'">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Sites Profissionais</h3>
+                    <p>Desenvolvemos sites modernos e responsivos para seu negócio</p>
+                    <div class="service-price">600 MT <small>| Site Básico</small></div>
+                    <button class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); width: 100%;" onclick="location.href='sites.html'">
+                        <i class="fas fa-eye"></i>
+                        Ver Planos
+                    </button>
+                </div>
+
+                <div class="service-card" onclick="location.href='bots.html'">
+                    <div class="service-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Bots Inteligentes</h3>
+                    <p>Automação para WhatsApp e redes sociais</p>
+                    <div class="service-price">150 MT <small>| Bot Básico</small></div>
+                    <button class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); width: 100%;" onclick="location.href='bots.html'">
+                        <i class="fas fa-eye"></i>
+                        Ver Automações
+                    </button>
+                </div>
+
+                <div class="service-card" onclick="location.href='aplicativos.html'">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Aplicativos Mobile</h3>
+                    <p>Apps nativos para iOS e Android</p>
+                    <div class="service-price">7.500 MZN <small>| App Starter</small></div>
+                    <button class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); width: 100%;" onclick="location.href='aplicativos.html'">
+                        <i class="fas fa-eye"></i>
+                        Ver Desenvolvimento
+                    </button>
+                </div>
+
+                <div class="service-card" onclick="location.href='servidores.html'">
+                    <div class="service-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Hospedagem Cloud</h3>
+                    <p>Infraestrutura escalável e segura</p>
+                    <div class="service-price">1000 MT<small>/mês</small></div>
+                    <button class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); width: 100%;" onclick="location.href='servidores.html'">
+                        <i class="fas fa-eye"></i>
+                        Ver Planos
+                    </button>
+                </div>
+
+                <div class="service-card" onclick="location.href='ebooks.html'">
+                    <div class="service-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Ebooks Premium</h3>
+                    <p>Conteúdo exclusivo sobre tecnologia</p>
+                    <div class="service-price">250 MZN <small>| Ebook Digital</small></div>
+                    <button class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); width: 100%;" onclick="location.href='ebooks.html'">
+                        <i class="fas fa-eye"></i>
+                        Ver Catálogo
+                    </button>
+                </div>
+
+                <div class="service-card" onclick="openWhatsApp()">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Consultoria Tech</h3>
+                    <p>Estratégias personalizadas para seu negócio</p>
+                    <div class="service-price">Sob Consulta</div>
+                    <button class="btn btn-outline" style="color: var(--primary); border-color: var(--primary); width: 100%;" onclick="openWhatsApp()">
+                        <i class="fas fa-comments"></i>
+                        Agendar Consulta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre a RBZINStore</h2>
+                    <p>Somos uma empresa de soluções digitais localizada em Tete, Moçambique, dedicada a impulsionar negócios através da tecnologia.</p>
+                    <p>Com anos de experiência no mercado, desenvolvemos soluções personalizadas que atendem às necessidades específicas dos negócios moçambicanos.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check"></i> Equipe especializada em Tete</li>
+                      
+                        <li><i class="fas fa-check"></i> Suporte local personalizado</li>
+                        <li><i class="fas fa-check"></i> Soluções para realidade moçambicana</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="location.href='sobre.html'" style="margin-top: 2rem;">
+                        <i class="fas fa-info-circle"></i>
+                        Conheça Mais
+                    </button>
+                </div>
+                <div class="about-visual">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3>Localização</h3>
+                        <p><strong>Tete, Moçambique</strong></p>
+                        <p style="color: var(--gray); margin-top: 1rem;">Atendemos toda província de Tete e todo Moçambique com soluções digitais de qualidade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-bolt"></i>
+                        <span>RBZINStore</span>
+                    </div>
+                    <p>Soluções digitais inovadoras para o Impulsionamento do seu Negocio.</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Tete, Moçambique</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+258 83 391 2692</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>rbzinstore@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Serviços</h4>
+                    <ul>
+                        <li><a href="sites.html">Sites</a></li>
+                        <li><a href="bots.html">Bots</a></li>
+                        <li><a href="aplicativos.html">Apps</a></li>
+                        <li><a href="servidores.html">Servidores</a></li>
+                        <li><a href="ebooks.html">Ebooks</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                       
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#" onclick="openWhatsApp()">WhatsApp</a></li>
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 RBZINStore Tete. Todos os direitos reservados. Desenvolvido pela Equipe da RBZINStore</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/258833912692?text=Olá! Gostaria de saber mais sobre os serviços da RBZINStore em Tete." target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // WhatsApp Function
+        function openWhatsApp() {
+            const message = "Olá! Gostaria de saber mais sobre os serviços da RBZINStore em Tete.";
+            const phone = "258833912692";
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Mobile Menu
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('.nav');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Service Cards Click
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('btn')) {
+                    const link = this.getAttribute('onclick');
+                    if (link) {
+                        const url = link.match(/'([^']+)'/)[1];
+                        if (url && url !== '#') {
+                            window.location.href = url;
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

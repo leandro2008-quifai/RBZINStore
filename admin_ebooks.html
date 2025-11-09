@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Ebooks - RBZINStore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3F9F;
+            --primary-light: #9D7BC6;
+            --secondary: #FF6B8B;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --dark: #2D3748;
+            --darker: #1A202C;
+            --light: #F7FAFC;
+            --lighter: #FFFFFF;
+            --gray: #718096;
+            --gray-light: #E2E8F0;
+            --gray-lighter: #F1F5F9;
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            
+            --shadow: 0 4px 12px rgba(139, 95, 191, 0.1);
+            --shadow-md: 0 8px 24px rgba(139, 95, 191, 0.15);
+            --shadow-lg: 0 12px 32px rgba(139, 95, 191, 0.2);
+            
+            --radius: 12px;
+            --radius-lg: 16px;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Mobile First Approach */
+        .admin-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Mobile Header */
+        .mobile-header {
+            background: var(--lighter);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--gradient-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--lighter);
+            font-size: 1rem;
+        }
+
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(139, 95, 191, 0.1);
+        }
+
+        /* Sidebar Mobile */
+        .sidebar {
+            background: var(--darker);
+            color: var(--lighter);
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 280px;
+            height: 100vh;
+            z-index: 1000;
+            transition: var(--transition-slow);
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 2rem;
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            color: var(--lighter);
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        .location-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 1rem 1.5rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--lighter);
+            border-left-color: var(--accent);
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Overlay */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 1.5rem;
+            background: var(--light);
+        }
+
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: inherit;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--lighter);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-logout {
+            background: #ef4444;
+            color: var(--lighter);
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: var(--lighter);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--lighter);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .form-card h3 i {
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 95, 191, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Table Container */
+        .table-container {
+            background: var(--lighter);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .table-header h3 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .table-header h3 i {
+            color: var(--primary);
+        }
+
+        /* Table Styles */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        th {
+            background: var(--gray-lighter);
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        td {
+            font-size: 0.9rem;
+        }
+
+        .price-cell {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .category-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--gray-lighter);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+
+        .btn-edit {
+            background: #fbbf24;
+            color: var(--darker);
+        }
+
+        .btn-edit:hover {
+            background: #f59e0b;
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: var(--lighter);
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        /* Mobile Cards (Alternative to table) */
+        .mobile-cards {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem;
+        }
+
+        .ebook-card {
+            background: var(--lighter);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .ebook-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .ebook-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .ebook-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .ebook-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .ebook-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--gray-lighter);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            left: 1rem;
+            background: var(--lighter);
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--accent);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1001;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .notification.show {
+            display: flex;
+            animation: slideInDown 0.3s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--darker);
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .notification-content span {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--lighter);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Desktop Styles */
+        @media (min-width: 1024px) {
+            .admin-container {
+                flex-direction: row;
+            }
+
+            .mobile-header {
+                display: none;
+            }
+
+            .sidebar {
+                position: static;
+                left: 0;
+                width: 280px;
+                height: 100vh;
+                overflow-y: auto;
+            }
+
+            .sidebar-overlay {
+                display: none !important;
+            }
+
+            .close-sidebar {
+                display: none;
+            }
+
+            .main-content {
+                flex: 1;
+                padding: 2rem;
+                margin-left: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-group.full-width {
+                grid-column: 1 / -1;
+            }
+
+            .notification {
+                left: auto;
+                right: 2rem;
+                max-width: 400px;
+            }
+        }
+
+        /* Tablet Styles */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .main-content {
+                padding: 1.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: 1 / -1;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 767px) {
+            .mobile-header {
+                padding: 1rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .page-header {
+                padding: 1.25rem;
+            }
+
+            .page-title {
+                font-size: 1.3rem;
+            }
+
+            .form-card {
+                padding: 1.25rem;
+            }
+
+            .table-header {
+                padding: 1.25rem;
+            }
+
+            /* Hide table on mobile, show cards */
+            .table-wrapper {
+                display: none;
+            }
+
+            .mobile-cards {
+                display: flex;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+            }
+
+            .header-actions .btn {
+                width: 100%;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .logo-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+
+            .main-content {
+                padding: 0.75rem;
+            }
+
+            .form-card {
+                padding: 1rem;
+            }
+
+            .ebook-card {
+                padding: 1.25rem;
+            }
+
+            .notification {
+                top: 0.5rem;
+                right: 0.5rem;
+                left: 0.5rem;
+                padding: 0.875rem 1rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .mobile-header,
+            .sidebar,
+            .sidebar-overlay,
+            .btn,
+            .actions {
+                display: none !important;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 0;
+            }
+
+            .table-container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button class="mobile-menu-btn" onclick="openSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="admin_dashboard.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <span>RBZINStore</span>
+            </a>
+            <div class="header-actions">
+                <button class="btn btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Sair
+                </button>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <button class="close-sidebar" onclick="closeSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="logo" style="color: var(--lighter); margin-bottom: 1rem;">
+                    <div class="logo-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <span>RBZINStore</span>
+                </div>
+                <div class="location-badge">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Tete, Moçambique</span>
+                </div>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="admin_dashboard.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="admin_ebooks.html" class="nav-link active">
+                        <i class="fas fa-book"></i>
+                        Gestão de Ebooks
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showNotification('Módulo de Sites em desenvolvimento')">
+                        <i class="fas fa-globe"></i>
+                        Gestão de Sites
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showNotification('Módulo de Bots em desenvolvimento')">
+                        <i class="fas fa-robot"></i>
+                        Gestão de Bots
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showNotification('Módulo de Vendas em desenvolvimento')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Gestão de Vendas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showNotification('Módulo de Clientes em desenvolvimento')">
+                        <i class="fas fa-users"></i>
+                        Gestão de Clientes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showNotification('Configurações em desenvolvimento')">
+                        <i class="fas fa-cog"></i>
+                        Configurações
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Gestão de Ebooks</h1>
+                <p class="page-subtitle">Gerencie seu catálogo de ebooks digitais</p>
+            </div>
+
+            <!-- Add Ebook Form -->
+            <div class="form-card">
+                <h3><i class="fas fa-plus-circle"></i> Adicionar Novo Ebook</h3>
+                <form id="ebookForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="ebookTitle">Título do Ebook *</label>
+                            <input type="text" id="ebookTitle" placeholder="Ex: Guia Completo de Marketing Digital" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ebookPrice">Preço (MZN) *</label>
+                            <input type="number" id="ebookPrice" placeholder="250" min="50" step="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ebookCategory">Categoria *</label>
+                            <select id="ebookCategory" required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="tecnologia">Tecnologia</option>
+                                <option value="marketing">Marketing Digital</option>
+                                <option value="programacao">Programação</option>
+                                <option value="design">Design</option>
+                                <option value="negocios">Negócios</option>
+                                <option value="desenvolvimento">Desenvolvimento Pessoal</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ebookStatus">Status</label>
+                            <select id="ebookStatus">
+                                <option value="ativo">Ativo</option>
+                                <option value="inativo">Inativo</option>
+                                <option value="rascunho">Rascunho</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="ebookDescription">Descrição</label>
+                            <textarea id="ebookDescription" placeholder="Descreva o conteúdo do ebook, benefícios para o leitor e principais tópicos abordados..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Salvar Ebook
+                        </button>
+                        <button type="button" class="btn" style="background: var(--gray-light); color: var(--dark);" onclick="clearForm()">
+                            <i class="fas fa-times"></i>
+                            Limpar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Ebooks List -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h3><i class="fas fa-list"></i> Lista de Ebooks</h3>
+                    <div class="header-actions">
+                        <button class="btn" style="background: var(--gray-light); color: var(--dark);" onclick="exportEbooks()">
+                            <i class="fas fa-download"></i>
+                            Exportar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Desktop Table -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Preço</th>
+                                <th>Categoria</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ebooksTable">
+                            <!-- Ebooks will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Cards -->
+                <div class="mobile-cards" id="ebooksCards">
+                    <!-- Ebooks cards will be loaded here -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Nenhum ebook cadastrado</h3>
+                    <p>Comece adicionando seu primeiro ebook ao catálogo.</p>
+                    <button class="btn btn-primary" onclick="document.getElementById('ebookTitle').focus()">
+                        <i class="fas fa-plus"></i>
+                        Adicionar Primeiro Ebook
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check" id="notificationIcon"></i>
+        </div>
+        <div class="notification-content">
+            <strong id="notificationTitle">Sucesso!</strong>
+            <span id="notificationMessage">Operação realizada com sucesso.</span>
+        </div>
+        <button class="notification-close" onclick="hideNotification()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // Sample ebooks data
+        let ebooks = [
+            { 
+                id: 1, 
+                title: "Guia Completo de Marketing Digital", 
+                price: 250, 
+                category: "marketing",
+                status: "ativo",
+                description: "Aprenda estratégias comprovadas para alavancar seu negócio online"
+            },
+            { 
+                id: 2, 
+                title: "Python para Iniciantes", 
+                price: 200, 
+                category: "programacao",
+                status: "ativo",
+                description: "Domine os fundamentos da programação com Python"
+            },
+            { 
+                id: 3, 
+                title: "SEO Avançado 2024", 
+                price: 300, 
+                category: "marketing",
+                status: "rascunho",
+                description: "Técnicas avançadas para rankear no Google"
+            }
+        ];
+
+        // Sidebar functions
+        function openSidebar() {
+            document.querySelector('.sidebar').classList.add('active');
+            document.querySelector('.sidebar-overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSidebar() {
+            document.querySelector('.sidebar').classList.remove('active');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close sidebar when clicking on nav links (mobile)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', closeSidebar);
+        });
+
+        // Render ebooks table
+        function renderEbooks() {
+            const tableBody = document.getElementById('ebooksTable');
+            const cardsContainer = document.getElementById('ebooksCards');
+            const emptyState = document.getElementById('emptyState');
+
+            if (ebooks.length === 0) {
+                tableBody.innerHTML = '';
+                cardsContainer.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+
+            // Desktop table
+            tableBody.innerHTML = ebooks.map(ebook => `
+                <tr>
+                    <td>
+                        <div style="font-weight: 600;">${ebook.title}</div>
+                        ${ebook.description ? `<div style="font-size: 0.8rem; color: var(--gray); margin-top: 0.25rem;">${ebook.description.substring(0, 60)}...</div>` : ''}
+                    </td>
+                    <td class="price-cell">${ebook.price} MZN</td>
+                    <td>
+                        <span class="category-cell">
+                            <i class="fas fa-tag"></i>
+                            ${getCategoryName(ebook.category)}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="category-cell" style="background: ${getStatusColor(ebook.status)}; color: white;">
+                            <i class="fas fa-circle" style="font-size: 0.6rem;"></i>
+                            ${getStatusName(ebook.status)}
+                        </span>
+                    </td>
+                    <td class="actions">
+                        <button class="btn-sm btn-edit" onclick="editEbook(${ebook.id})" title="Editar">
+                            <i class="fas fa-edit"></i>
+                            <span class="action-text">Editar</span>
+                        </button>
+                        <button class="btn-sm btn-delete" onclick="deleteEbook(${ebook.id})" title="Excluir">
+                            <i class="fas fa-trash"></i>
+                            <span class="action-text">Excluir</span>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Mobile cards
+            cardsContainer.innerHTML = ebooks.map(ebook => `
+                <div class="ebook-card">
+                    <div class="ebook-header">
+                        <div>
+                            <div class="ebook-title">${ebook.title}</div>
+                            <span class="ebook-category">
+                                <i class="fas fa-tag"></i>
+                                ${getCategoryName(ebook.category)}
+                            </span>
+                        </div>
+                        <div class="ebook-price">${ebook.price} MZN</div>
+                    </div>
+                    <div class="ebook-details">
+                        ${ebook.description ? `<div style="color: var(--gray); font-size: 0.9rem;">${ebook.description}</div>` : ''}
+                        <span class="category-cell" style="background: ${getStatusColor(ebook.status)}; color: white;">
+                            <i class="fas fa-circle" style="font-size: 0.6rem;"></i>
+                            ${getStatusName(ebook.status)}
+                        </span>
+                    </div>
+                    <div class="actions">
+                        <button class="btn-sm btn-edit" onclick="editEbook(${ebook.id})">
+                            <i class="fas fa-edit"></i>
+                            Editar
+                        </button>
+                        <button class="btn-sm btn-delete" onclick="deleteEbook(${ebook.id})">
+                            <i class="fas fa-trash"></i>
+                            Excluir
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Utility functions
+        function getCategoryName(category) {
+            const categories = {
+                'tecnologia': 'Tecnologia',
+                'marketing': 'Marketing',
+                'programacao': 'Programação',
+                'design': 'Design',
+                'negocios': 'Negócios',
+                'desenvolvimento': 'Desenvolvimento'
+            };
+            return categories[category] || category;
+        }
+
+        function getStatusName(status) {
+            const statuses = {
+                'ativo': 'Ativo',
+                'inativo': 'Inativo',
+                'rascunho': 'Rascunho'
+            };
+            return statuses[status] || status;
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'ativo': '#00D4AA',
+                'inativo': '#718096',
+                'rascunho': '#fbbf24'
+            };
+            return colors[status] || '#718096';
+        }
+
+        // Form handling
+        document.getElementById('ebookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('ebookTitle').value;
+            const price = parseInt(document.getElementById('ebookPrice').value);
+            const category = document.getElementById('ebookCategory').value;
+            const status = document.getElementById('ebookStatus').value;
+            const description = document.getElementById('ebookDescription').value;
+
+            const newEbook = {
+                id: ebooks.length > 0 ? Math.max(...ebooks.map(e => e.id)) + 1 : 1,
+                title,
+                price,
+                category,
+                status,
+                description,
+                createdAt: new Date().toISOString()
+            };
+
+            ebooks.push(newEbook);
+            renderEbooks();
+            this.reset();
+            showNotification('Ebook adicionado com sucesso!', 'success');
+        });
+
+        function clearForm() {
+            document.getElementById('ebookForm').reset();
+            showNotification('Formulário limpo', 'info');
+        }
+
+        function editEbook(id) {
+            const ebook = ebooks.find(e => e.id === id);
+            if (ebook) {
+                document.getElementById('ebookTitle').value = ebook.title;
+                document.getElementById('ebookPrice').value = ebook.price;
+                document.getElementById('ebookCategory').value = ebook.category;
+                document.getElementById('ebookStatus').value = ebook.status;
+                document.getElementById('ebookDescription').value = ebook.description || '';
+                
+                // Scroll to form
+                document.querySelector('.form-card').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                
+                showNotification(`Editando: ${ebook.title}`, 'info');
+            }
+        }
+
+        function deleteEbook(id) {
+            const ebook = ebooks.find(e => e.id === id);
+            if (ebook && confirm(`Tem certeza que deseja excluir o ebook "${ebook.title}"?`)) {
+                ebooks = ebooks.filter(e => e.id !== id);
+                renderEbooks();
+                showNotification('Ebook excluído com sucesso!', 'success');
+            }
+        }
+
+        function exportEbooks() {
+            showNotification('Exportando lista de ebooks...', 'info');
+            // Simulate export
+            setTimeout(() => {
+                showNotification('Lista exportada com sucesso!', 'success');
+            }, 1500);
+        }
+
+        function logout() {
+            if (confirm('Tem certeza que deseja sair do painel administrativo?')) {
+                showNotification('Saindo do sistema...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notificationIcon');
+            const title = document.getElementById('notificationTitle');
+            
+            // Set icon and title based on type
+            const types = {
+                success: { icon: 'fa-check', title: 'Sucesso!', color: '#00D4AA' },
+                error: { icon: 'fa-exclamation-triangle', title: 'Erro!', color: '#ef4444' },
+                warning: { icon: 'fa-exclamation-circle', title: 'Atenção!', color: '#fbbf24' },
+                info: { icon: 'fa-info-circle', title: 'Informação', color: '#3b82f6' }
+            };
+            
+            const config = types[type] || types.success;
+            
+            icon.className = `fas ${config.icon}`;
+            title.textContent = config.title;
+            document.getElementById('notificationMessage').textContent = message;
+            notification.style.borderLeftColor = config.color;
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            document.getElementById('notification').classList.remove('show');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEbooks();
+            
+            // Close notification when clicking close button
+            document.querySelector('.notification-close').addEventListener('click', hideNotification);
+            
+            // Close sidebar on escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeSidebar();
+                    hideNotification();
+                }
+            });
+            
+            showNotification('Painel de ebooks carregado com sucesso!', 'success');
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 1024) {
+                closeSidebar();
+            }
+        });
+    </script>
+</body>
+</html>

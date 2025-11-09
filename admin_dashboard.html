@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - RBZINStore Tete</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3F9F;
+            --secondary: #FF6B8B;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --dark: #2D3748;
+            --darker: #1A202C;
+            --light: #F7FAFC;
+            --lighter: #FFFFFF;
+            --gray: #718096;
+            --gray-light: #E2E8F0;
+            
+            --shadow: 0 10px 30px rgba(139, 95, 191, 0.15);
+            --shadow-lg: 0 20px 50px rgba(139, 95, 191, 0.2);
+            --radius: 16px;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .admin-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--darker);
+            color: var(--lighter);
+            padding: 2rem 0;
+            position: fixed;
+            width: 280px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--lighter);
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 2rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--lighter);
+            font-size: 1.2rem;
+        }
+
+        .location-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin: 0 1.5rem 1.5rem;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 1rem 1.5rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--lighter);
+            border-left-color: var(--accent);
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            background: var(--light);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: var(--lighter);
+            padding: 1.5rem 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--lighter);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--lighter);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--darker);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            background: #ef4444;
+            color: var(--lighter);
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--lighter);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--lighter);
+            font-size: 1.2rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--lighter);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card h3 i {
+            color: var(--primary);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: var(--lighter);
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            background: rgba(139, 95, 191, 0.05);
+            transform: translateX(5px);
+        }
+
+        .action-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--lighter);
+            font-size: 1.1rem;
+        }
+
+        .action-text {
+            flex: 1;
+        }
+
+        .action-text strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .action-text span {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Recent Activity */
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gray-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-content span {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal {
+            background: var(--lighter);
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-btn.primary {
+            background: var(--primary);
+            color: var(--lighter);
+        }
+
+        .modal-btn.secondary {
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: var(--lighter);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--accent);
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1001;
+            max-width: 400px;
+        }
+
+        .notification.show {
+            display: flex;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--darker);
+            font-size: 1.1rem;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <span>RBZINStore</span>
+            </div>
+            
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Tete, Moçambique</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="admin_ebooks.html" class="nav-link">
+                        <i class="fas fa-book"></i>
+                        Gestão de Ebooks
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showNotification('Módulo de Sites em desenvolvimento')">
+                        <i class="fas fa-globe"></i>
+                        Gestão de Sites
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showNotification('Módulo de Bots em desenvolvimento')">
+                        <i class="fas fa-robot"></i>
+                        Gestão de Bots
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showNotification('Módulo de Vendas em desenvolvimento')">
+                        <i class="fas fa-shopping-cart"></i>
+                        Gestão de Vendas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showNotification('Módulo de Clientes em desenvolvimento')">
+                        <i class="fas fa-users"></i>
+                        Gestão de Clientes
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="openSettingsModal()">
+                        <i class="fas fa-cog"></i>
+                        Configurações
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Painel Administrativo</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600;">Administrador</div>
+                        <div style="font-size: 0.85rem; color: var(--gray);">RBZINStore Tete</div>
+                    </div>
+                    <button class="btn btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="stat-number">45.280 MZN</div>
+                    <div class="stat-label">Receita Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Vendas Realizadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Clientes Ativos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Produtos Ativos</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Visão Geral das Vendas</h3>
+                    <div style="background: var(--light); padding: 2rem; border-radius: var(--radius); text-align: center; color: var(--gray);">
+                        <i class="fas fa-chart-bar" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                        <p>Grafícos de vendas serão integrados em breve</p>
+                        <button class="btn btn-primary" onclick="showNotification('Relatório gerado com sucesso!')" style="margin-top: 1rem;">
+                            <i class="fas fa-download"></i>
+                            Gerar Relatório
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-bolt"></i> Ações Rápidas</h3>
+                    <div class="quick-actions">
+                        <a href="admin_ebooks.html" class="action-btn">
+                            <div class="action-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="action-text">
+                                <strong>Adicionar Ebook</strong>
+                                <span>Cadastrar novo ebook</span>
+                            </div>
+                            <i class="fas fa-chevron-right" style="color: var(--gray);"></i>
+                        </a>
+
+                        <a href="#" class="action-btn" onclick="openNewProductModal()">
+                            <div class="action-icon">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <div class="action-text">
+                                <strong>Novo Produto</strong>
+                                <span>Criar novo serviço</span>
+                            </div>
+                            <i class="fas fa-chevron-right" style="color: var(--gray);"></i>
+                        </a>
+
+                        <a href="#" class="action-btn" onclick="showNotification('Relatório financeiro gerado!')">
+                            <div class="action-icon">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <div class="action-text">
+                                <strong>Relatório Financeiro</strong>
+                                <span>Gerar relatório mensal</span>
+                            </div>
+                            <i class="fas fa-chevron-right" style="color: var(--gray);"></i>
+                        </a>
+
+                        <a href="#" class="action-btn" onclick="openSupportModal()">
+                            <div class="action-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="action-text">
+                                <strong>Suporte Técnico</strong>
+                                <span>Contactar equipe</span>
+                            </div>
+                            <i class="fas fa-chevron-right" style="color: var(--gray);"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <h3><i class="fas fa-clock"></i> Atividade Recente</h3>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="activity-content">
+                                <strong>Nova venda realizada</strong>
+                                <span>Ebook "Marketing Digital" - 250 MZN</span>
+                            </div>
+                            <div class="activity-time">há 2 min</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <strong>Novo cliente cadastrado</strong>
+                                <span>João Silva - Tete Centro</span>
+                            </div>
+                            <div class="activity-time">há 15 min</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-content">
+                                <strong>Ebook atualizado</strong>
+                                <span>"Python para Iniciantes" - versão 2.0</span>
+                            </div>
+                            <div class="activity-time">há 1 hora</div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="activity-content">
+                                <strong>Sistema atualizado</strong>
+                                <span>Backup automático realizado</span>
+                            </div>
+                            <div class="activity-time">há 3 horas</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-bullhorn"></i> Anúncios</h3>
+                    <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 1.5rem; border-radius: var(--radius); margin-bottom: 1rem;">
+                        <h4 style="margin-bottom: 0.5rem;">🏆 Meta do Mês</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">Meta: 60.000 MZN | Atual: 45.280 MZN</p>
+                        <div style="background: rgba(255,255,255,0.2); height: 8px; border-radius: 4px; margin-top: 0.5rem; overflow: hidden;">
+                            <div style="background: var(--accent); height: 100%; width: 75%;"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-accent" onclick="showNotification('Relatório de desempenho enviado!')" style="width: 100%;">
+                        <i class="fas fa-chart-pie"></i>
+                        Ver Desempenho Detalhado
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Novo Produto -->
+    <div class="modal-overlay" id="newProductModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Adicionar Novo Produto</h3>
+                <button class="close-btn" onclick="closeModal('newProductModal')">&times;</button>
+            </div>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Nome do Produto</label>
+                    <input type="text" id="productName" placeholder="Ex: Site Corporativo" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Categoria</label>
+                    <select id="productCategory" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="site">Site</option>
+                        <option value="bot">Bot</option>
+                        <option value="app">Aplicativo</option>
+                        <option value="server">Servidor</option>
+                        <option value="ebook">Ebook</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Preço (MZN)</label>
+                    <input type="number" id="productPrice" placeholder="Ex: 2500" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Descrição</label>
+                    <textarea id="productDescription" rows="3" placeholder="Descreva o produto..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" onclick="closeModal('newProductModal')">Cancelar</button>
+                    <button type="submit" class="modal-btn primary">Adicionar Produto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Configurações -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Configurações do Sistema</h3>
+                <button class="close-btn" onclick="closeModal('settingsModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Notificações por Email</label>
+                <select>
+                    <option>Ativadas</option>
+                    <option>Desativadas</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Idioma do Sistema</label>
+                <select>
+                    <option>Português (PT)</option>
+                    <option>English (EN)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Moeda Padrão</label>
+                <select>
+                    <option>Metical (MZN)</option>
+                    <option>Dólar (USD)</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn secondary" onclick="closeModal('settingsModal')">Cancelar</button>
+                <button type="button" class="modal-btn primary" onclick="saveSettings()">Salvar Configurações</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Suporte -->
+    <div class="modal-overlay" id="supportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Suporte Técnico</h3>
+                <button class="close-btn" onclick="closeModal('supportModal')">&times;</button>
+            </div>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="stat-icon" style="margin: 0 auto 1rem;">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <p>Entre em contacto com nossa equipe de suporte</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn secondary" onclick="closeModal('supportModal')">Fechar</button>
+                <button type="button" class="modal-btn primary" onclick="contactSupport()">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp Suporte
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="notification-content">
+            <strong id="notificationTitle">Sucesso!</strong>
+            <span id="notificationMessage">Operação realizada com sucesso.</span>
+        </div>
+        <button class="notification-close" onclick="hideNotification()">&times;</button>
+    </div>
+
+    <script>
+        // Modal Functions
+        function openNewProductModal() {
+            document.getElementById('newProductModal').style.display = 'flex';
+        }
+
+        function openSettingsModal() {
+            document.getElementById('settingsModal').style.display = 'flex';
+        }
+
+        function openSupportModal() {
+            document.getElementById('supportModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Notification System
+        function showNotification(message, title = 'Sucesso!') {
+            document.getElementById('notificationTitle').textContent = title;
+            document.getElementById('notificationMessage').textContent = message;
+            document.getElementById('notification').classList.add('show');
+            
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            document.getElementById('notification').classList.remove('show');
+        }
+
+        // Form Submissions
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            closeModal('newProductModal');
+            showNotification('Produto adicionado com sucesso!');
+            this.reset();
+        });
+
+        function saveSettings() {
+            closeModal('settingsModal');
+            showNotification('Configurações salvas com sucesso!');
+        }
+
+        function contactSupport() {
+            const message = "Olá! Preciso de suporte técnico no painel administrativo da RBZINStore Tete.";
+            window.open(`https://wa.me/258833912692?text=${encodeURIComponent(message)}`, '_blank');
+            closeModal('supportModal');
+            showNotification('Redirecionando para WhatsApp...');
+        }
+
+        function logout() {
+            if (confirm('Tem certeza que deseja sair do painel administrativo?')) {
+                showNotification('Logout realizado com sucesso!');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            }
+        }
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+
+        // Demo data updates
+        setInterval(() => {
+            // Simulate real-time updates
+            const stats = document.querySelectorAll('.stat-number');
+            if (stats[0]) {
+                const currentRevenue = parseInt(stats[0].textContent.replace(' MZN', '').replace('.', ''));
+                if (Math.random() > 0.7) {
+                    const newRevenue = currentRevenue + Math.floor(Math.random() * 1000);
+                    stats[0].textContent = newRevenue.toLocaleString('pt-BR') + ' MZN';
+                    showNotification('Nova venda registrada!', '💰 Venda Realizada');
+                }
+            }
+        }, 10000);
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            showNotification('Painel administrativo carregado com sucesso!', 'Bem-vindo!');
+        });
+    </script>
+</body>
+</html>

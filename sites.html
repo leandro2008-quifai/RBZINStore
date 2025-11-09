@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sites Profissionais - RBZINStore Tete</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3F9F;
+            --secondary: #FF6B8B;
+            --accent: #00D4AA;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --lighter: #FFFFFF;
+            --shadow: 0 10px 30px rgba(139, 95, 191, 0.15);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .header {
+            background: var(--lighter);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius);
+            transition: all 0.3s;
+        }
+
+        .nav-link.active {
+            background: rgba(139, 95, 191, 0.1);
+            color: var(--primary);
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--lighter);
+            border: none;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--lighter);
+            padding: 140px 0 60px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .plans-container {
+            padding: 5rem 0;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .plan-card {
+            background: var(--lighter);
+            padding: 3rem 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .plan-card.featured {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .plan-card.featured::before {
+            content: 'MAIS POPULAR';
+            position: absolute;
+            top: 1rem;
+            right: -2rem;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.5rem 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .plan-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--lighter);
+            font-size: 2rem;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .plan-button {
+            background: var(--primary);
+            color: var(--lighter);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .plan-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .whatsapp-float a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            color: var(--lighter);
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .plan-card.featured { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <span>RBZINStore</span>
+                </a>
+
+                <nav class="nav">
+                    <a href="sites.html" class="nav-link active">
+                        <i class="fas fa-code"></i>
+                        Sites
+                    </a>
+                    <a href="bots.html" class="nav-link">
+                        <i class="fas fa-robot"></i>
+                        Bots
+                    </a>
+                    <a href="aplicativos.html" class="nav-link">
+                        <i class="fas fa-mobile-alt"></i>
+                        Apps
+                    </a>
+                    <a href="servidores.html" class="nav-link">
+                        <i class="fas fa-server"></i>
+                        Servidores
+                    </a>
+                    <a href="ebooks.html" class="nav-link">
+                        <i class="fas fa-book-open"></i>
+                        Ebooks
+                    </a>
+                    <a href="sobre.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Sobre Nós
+                    </a>
+                </nav>
+
+                <div class="nav-actions">
+                    <button class="btn-admin" onclick="location.href='login.html'">
+                        <i class="fas fa-crown"></i>
+                        Admin
+                    </button>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Tete, Moçambique</span>
+            </div>
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Sites Profissionais</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">Desenvolvemos sites modernos e responsivos para negócios em Tete</p>
+        </div>
+    </section>
+
+    <section class="plans-container">
+        <div class="container">
+            <div class="plans-grid" id="sitesContainer">
+                <!-- Planos carregados via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/258833912692?text=Olá! Gostaria de saber mais sobre criação de sites na RBZINStore Tete." target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Dados dos planos em Meticais
+        const sitesPlans = [
+            {
+                id: 1,
+                name: "Site Básico",
+                price: 2500,
+                icon: "fas fa-code",
+                features: [
+                    "Design responsivo",
+                    "1 página principal + 3 internas",
+                    "Formulário de contato",
+                    "Otimização SEO básica",
+                    "Suporte 30 dias",
+                    "Entrega em 7 dias úteis"
+                ]
+            },
+            {
+                id: 2,
+                name: "Site Profissional",
+                price: 5000,
+                icon: "fas fa-briefcase",
+                featured: true,
+                features: [
+                    "Design personalizado",
+                    "Até 8 páginas",
+                    "Blog integrado",
+                    "SEO avançado",
+                    "Google Analytics",
+                    "Certificado SSL",
+                    "Suporte 90 dias"
+                ]
+            },
+            {
+                id: 3,
+                name: "Loja Virtual",
+                price: 8500,
+                icon: "fas fa-shopping-cart",
+                features: [
+                    "Catálogo de produtos",
+                    "Carrinho de compras",
+                    "Pagamentos online",
+                    "Gestão de stock",
+                    "Área do cliente",
+                    "Marketing tools",
+                    "Suporte 180 dias"
+                ]
+            }
+        ];
+
+        // Renderizar planos
+        function renderPlans() {
+            const container = document.getElementById('sitesContainer');
+            container.innerHTML = '';
+
+            sitesPlans.forEach(plan => {
+                const planCard = document.createElement('div');
+                planCard.className = `plan-card ${plan.featured ? 'featured' : ''}`;
+                
+                planCard.innerHTML = `
+                    <div class="plan-icon">
+                        <i class="${plan.icon}"></i>
+                    </div>
+                    <h3 class="plan-name">${plan.name}</h3>
+                    <div class="plan-price">${plan.price} MZN</div>
+                    <ul class="plan-features">
+                        ${plan.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                    <button class="plan-button" onclick="openWhatsApp('${plan.name}', ${plan.price})">
+                        <i class="fab fa-whatsapp"></i>
+                        Solicitar Orçamento
+                    </button>
+                `;
+
+                container.appendChild(planCard);
+            });
+        }
+
+        // WhatsApp Function
+        function openWhatsApp(planName, price) {
+            const message = `Olá! Gostaria de solicitar orçamento para o plano ${planName} (${price} MZN) de criação de site.`;
+            window.open(`https://wa.me/258833912692?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPlans();
+
+            // Mobile menu
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+                const nav = document.querySelector('.nav');
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+        });
+    </script>
+</body>
+</html>

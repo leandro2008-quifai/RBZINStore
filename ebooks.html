@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebooks Premium - RBZINStore Tete</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3F9F;
+            --secondary: #FF6B8B;
+            --accent: #00D4AA;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --lighter: #FFFFFF;
+            --shadow: 0 10px 30px rgba(139, 95, 191, 0.15);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .header {
+            background: var(--lighter);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius);
+            transition: all 0.3s;
+        }
+
+        .nav-link.active {
+            background: rgba(139, 95, 191, 0.1);
+            color: var(--primary);
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--lighter);
+            border: none;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--lighter);
+            padding: 140px 0 60px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .ebooks-container {
+            padding: 2rem 1.5rem 5rem;
+        }
+
+        .ebooks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .ebook-card {
+            background: var(--lighter);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .ebook-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .ebook-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--lighter);
+            font-size: 3rem;
+        }
+
+        .ebook-content {
+            padding: 1.5rem;
+        }
+
+        .ebook-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .ebook-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .ebook-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .ebook-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .ebook-btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .ebook-btn.primary {
+            background: var(--primary);
+            color: var(--lighter);
+        }
+
+        .ebook-btn.secondary {
+            background: #e2e8f0;
+            color: var(--dark);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .whatsapp-float a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            color: var(--lighter);
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .ebooks-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <span>RBZINStore</span>
+                </a>
+
+                <nav class="nav">
+                    <a href="sites.html" class="nav-link">
+                        <i class="fas fa-code"></i>
+                        Sites
+                    </a>
+                    <a href="bots.html" class="nav-link">
+                        <i class="fas fa-robot"></i>
+                        Bots
+                    </a>
+                    <a href="aplicativos.html" class="nav-link">
+                        <i class="fas fa-mobile-alt"></i>
+                        Apps
+                    </a>
+                    <a href="servidores.html" class="nav-link">
+                        <i class="fas fa-server"></i>
+                        Servidores
+                    </a>
+                    <a href="ebooks.html" class="nav-link active">
+                        <i class="fas fa-book-open"></i>
+                        Ebooks
+                    </a>
+                    <a href="sobre.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Sobre Nós
+                    </a>
+                </nav>
+
+                <div class="nav-actions">
+                    <button class="btn-admin" onclick="location.href='login.html'">
+                        <i class="fas fa-crown"></i>
+                        Admin
+                    </button>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Tete, Moçambique</span>
+            </div>
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Ebooks Premium</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">Conhecimento de alta qualidade para impulsionar sua carreira em Tete</p>
+        </div>
+    </section>
+
+    <div class="search-container">
+        <input type="text" class="search-bar" id="searchBar" placeholder="🔍 Pesquisar ebooks...">
+    </div>
+
+    <section class="ebooks-container">
+        <div class="container">
+            <div class="ebooks-grid" id="ebooksContainer">
+                <!-- Ebooks carregados via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/258833912692?text=Olá! Gostaria de saber mais sobre os ebooks da RBZINStore Tete." target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Dados dos ebooks em Meticais
+        const ebooksData = [
+            {
+                id: 1,
+                title: "Guia Completo de Marketing Digital",
+                description: "Aprenda estratégias comprovadas para alavancar seu negócio online e atrair mais clientes em Moçambique.",
+                price: 250,
+                category: "Marketing",
+                icon: "fas fa-chart-line"
+            },
+            {
+                id: 2,
+                title: "Python para Iniciantes",
+                description: "Domine os fundamentos da programação com Python e crie seus primeiros projetos em Tete.",
+                price: 200,
+                category: "Programação",
+                icon: "fas fa-code"
+            },
+            {
+                id: 3,
+                title: "Estratégias de SEO Avançado",
+                description: "Técnicas avançadas para rankear seu site no Google e aumentar o tráfego orgânico.",
+                price: 300,
+                category: "SEO",
+                icon: "fas fa-search"
+            },
+            {
+                id: 4,
+                title: "Gestão de Projetos Ágeis",
+                description: "Metodologias ágeis para gerenciar projetos com eficiência e entregar resultados em Tete.",
+                price: 280,
+                category: "Gestão",
+                icon: "fas fa-tasks"
+            },
+            {
+                id: 5,
+                title: "Design UX/UI Moderno",
+                description: "Princípios de design para criar interfaces incríveis que encantam os usuários moçambicanos.",
+                price: 320,
+                category: "Design",
+                icon: "fas fa-palette"
+            },
+            {
+                id: 6,
+                title: "Inteligência Artificial Aplicada",
+                description: "Conceitos práticos de IA e machine learning para aplicações reais em Moçambique.",
+                price: 350,
+                category: "Tecnologia",
+                icon: "fas fa-brain"
+            }
+        ];
+
+        // Renderizar ebooks
+        function renderEbooks(ebooks = ebooksData) {
+            const container = document.getElementById('ebooksContainer');
+            container.innerHTML = '';
+
+            ebooks.forEach(ebook => {
+                const ebookCard = document.createElement('div');
+                ebookCard.className = 'ebook-card';
+                
+                ebookCard.innerHTML = `
+                    <div class="ebook-image">
+                        <i class="${ebook.icon}"></i>
+                    </div>
+                    <div class="ebook-content">
+                        <h3 class="ebook-title">${ebook.title}</h3>
+                        <p class="ebook-description">${ebook.description}</p>
+                        <div class="ebook-price">${ebook.price} MZN</div>
+                        <div class="ebook-actions">
+                            <button class="ebook-btn secondary" onclick="viewDetails(${ebook.id})">
+                                <i class="fas fa-info-circle"></i>
+                                Detalhes
+                            </button>
+                            <button class="ebook-btn primary" onclick="buyEbook(${ebook.id})">
+                                <i class="fab fa-whatsapp"></i>
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(ebookCard);
+            });
+        }
+
+        // WhatsApp Function para compra
+        function buyEbook(ebookId) {
+            const ebook = ebooksData.find(e => e.id === ebookId);
+            if (ebook) {
+                const message = `Olá! Gostaria de comprar o ebook "${ebook.title}" por ${ebook.price} MZN.`;
+                window.open(`https://wa.me/258833912692?text=${encodeURIComponent(message)}`, '_blank');
+            }
+        }
+
+        // Detalhes do ebook
+        function viewDetails(ebookId) {
+            const ebook = ebooksData.find(e => e.id === ebookId);
+            if (ebook) {
+                alert(`${ebook.title}\n\n${ebook.description}\n\nPreço: ${ebook.price} MZN\nCategoria: ${ebook.category}\n\nClique em "Comprar" para adquirir via WhatsApp.`);
+            }
+        }
+
+        // Filtro de pesquisa
+        function filterEbooks() {
+            const searchTerm = document.getElementById('searchBar').value.toLowerCase();
+            const filteredEbooks = ebooksData.filter(ebook => 
+                ebook.title.toLowerCase().includes(searchTerm) ||
+                ebook.description.toLowerCase().includes(searchTerm) ||
+                ebook.category.toLowerCase().includes(searchTerm)
+            );
+            renderEbooks(filteredEbooks);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEbooks();
+
+            // Search
+            document.getElementById('searchBar').addEventListener('input', filterEbooks);
+
+            // Mobile menu
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+                const nav = document.querySelector('.nav');
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+        });
+    </script>
+</body>
+</html>

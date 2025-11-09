@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bots Inteligentes - RBZINStore Tete</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B5FBF;
+            --primary-dark: #6D3F9F;
+            --secondary: #FF6B8B;
+            --accent: #00D4AA;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --lighter: #FFFFFF;
+            --shadow: 0 10px 30px rgba(139, 95, 191, 0.15);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .header {
+            background: var(--lighter);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius);
+            transition: all 0.3s;
+        }
+
+        .nav-link.active {
+            background: rgba(139, 95, 191, 0.1);
+            color: var(--primary);
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--lighter);
+            border: none;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--lighter);
+            padding: 140px 0 60px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .bots-container {
+            padding: 5rem 0;
+        }
+
+        .bots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .bot-card {
+            background: var(--lighter);
+            padding: 3rem 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .bot-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .bot-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--lighter);
+            font-size: 2rem;
+        }
+
+        .bot-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .bot-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .bot-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .bot-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bot-features li::before {
+            content: '🤖';
+            font-weight: bold;
+        }
+
+        .bot-button {
+            background: var(--primary);
+            color: var(--lighter);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .bot-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+
+        .whatsapp-float a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            color: var(--lighter);
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <span>RBZINStore</span>
+                </a>
+
+                <nav class="nav">
+                    <a href="sites.html" class="nav-link">
+                        <i class="fas fa-code"></i>
+                        Sites
+                    </a>
+                    <a href="bots.html" class="nav-link active">
+                        <i class="fas fa-robot"></i>
+                        Bots
+                    </a>
+                    <a href="aplicativos.html" class="nav-link">
+                        <i class="fas fa-mobile-alt"></i>
+                        Apps
+                    </a>
+                    <a href="servidores.html" class="nav-link">
+                        <i class="fas fa-server"></i>
+                        Servidores
+                    </a>
+                    <a href="ebooks.html" class="nav-link">
+                        <i class="fas fa-book-open"></i>
+                        Ebooks
+                    </a>
+                    <a href="sobre.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Sobre Nós
+                    </a>
+                </nav>
+
+                <div class="nav-actions">
+                    <button class="btn-admin" onclick="location.href='login.html'">
+                        <i class="fas fa-crown"></i>
+                        Admin
+                    </button>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container">
+            <div class="location-badge">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Tete, Moçambique</span>
+            </div>
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Bots Inteligentes</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">Automação inteligente para WhatsApp e redes sociais em Tete</p>
+        </div>
+    </section>
+
+    <section class="bots-container">
+        <div class="container">
+            <div class="bots-grid" id="botsContainer">
+                <!-- Bots carregados via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/258833912692?text=Olá! Gostaria de saber mais sobre bots inteligentes na RBZINStore Tete." target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Dados dos bots em Meticais
+        const botsData = [
+            {
+                id: 1,
+                name: "Bot WhatsApp Business",
+                price: 1500,
+                icon: "fab fa-whatsapp",
+                features: [
+                    "Respostas automáticas",
+                    "Catálogo de produtos",
+                    "Integração com ERP",
+                    "Relatórios de vendas",
+                    "Suporte 24/7 em Tete"
+                ]
+            },
+            {
+                id: 2,
+                name: "Bot Discord Premium",
+                price: 1200,
+                icon: "fab fa-discord",
+                features: [
+                    "Moderação automática",
+                    "Sistema de tickets",
+                    "Level system",
+                    "Music player",
+                    "Custom commands"
+                ]
+            },
+            {
+                id: 3,
+                name: "Bot Telegram",
+                price: 1000,
+                icon: "fab fa-telegram",
+                features: [
+                    "Chat automático",
+                    "File sharing",
+                    "Group management",
+                    "Broadcast messages",
+                    "API integration"
+                ]
+            },
+            {
+                id: 4,
+                name: "Multiplataforma",
+                price: 2500,
+                icon: "fas fa-robot",
+                features: [
+                    "WhatsApp + Telegram",
+                    "Discord integration",
+                    "Dashboard web",
+                    "Analytics advanced",
+                    "Priority support Tete"
+                ]
+            }
+        ];
+
+        // Renderizar bots
+        function renderBots() {
+            const container = document.getElementById('botsContainer');
+            container.innerHTML = '';
+
+            botsData.forEach(bot => {
+                const botCard = document.createElement('div');
+                botCard.className = 'bot-card';
+                
+                botCard.innerHTML = `
+                    <div class="bot-icon">
+                        <i class="${bot.icon}"></i>
+                    </div>
+                    <h3 class="bot-name">${bot.name}</h3>
+                    <div class="bot-price">${bot.price} MZN</div>
+                    <ul class="bot-features">
+                        ${bot.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                    <button class="bot-button" onclick="openWhatsApp('${bot.name}', ${bot.price})">
+                        <i class="fab fa-whatsapp"></i>
+                        Solicitar Bot
+                    </button>
+                `;
+
+                container.appendChild(botCard);
+            });
+        }
+
+        // WhatsApp Function
+        function openWhatsApp(botName, price) {
+            const message = `Olá! Gostaria de solicitar orçamento para o bot ${botName} (${price} MZN).`;
+            window.open(`https://wa.me/258833912692?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBots();
+
+            // Mobile menu
+            document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+                const nav = document.querySelector('.nav');
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+        });
+    </script>
+</body>
+</html>
